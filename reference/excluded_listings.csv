@@ -1,0 +1,30 @@
+row,Band,Model,Year,Price,reason
+578,BMW,528,2013,15800,down payment
+5048,Chevrolet,Cruze,2014,15600,down payment
+5191,Chevrolet,Cruze,2015,9890,down payment
+5629,Chevrolet,Cruze,2012,135000,extra zero
+5991,Chevrolet,Nexia,2022,6300,down payment
+6266,Daewoo,Nexia,2008,3200,down payment
+8451,Ford,Transit,2000,8000,down payment
+9568,GAZ,24-10,1988,9700,number plate only
+12199,Hyundai,i30,2008,12000,down payment
+12703,Hyundai,Grandeur,2015,21900,down payment
+12770,Hyundai,Santa Fe,2008,12500,down payment
+13248,Hyundai,Sonata,2012,17000,down payment
+13768,Hyundai,Accent,2007,8500,down payment
+14755,Hyundai,Accent,2015,12500,down payment
+15520,Hyundai,HD-45,2009,16900,down payment
+15551,Hyundai,Sonata,2011,179000,extra zero
+21139,Kia,K5,2016,23500,down payment
+21466,Kia,Sorento,2010,18000,down payment
+22918,LADA (VAZ),2107,2009,1300,number plate only
+23063,LADA (VAZ),2115,2004,2000,number plate only
+23670,LADA (VAZ),2104,1995,2100,down payment
+24031,LADA (VAZ),2106,1992,900,sold for parts
+33146,Mercedes,Vito,2009,10000,down payment
+39711,Nissan,X-Trail,2008,9500,down payment
+40183,Nissan,X-Trail,2016,19000,down payment
+43384,Peugeot,Pars,2013,3000,sold for parts
+44196,Saipa,Saina,2018,3000,down payment
+46114,Toyota,Prius,2008,3800,down payment
+50379,Volkswagen,Polo,2001,750,sold for parts

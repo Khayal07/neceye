@@ -52,3 +52,35 @@ def missing_report(df: pd.DataFrame) -> pd.DataFrame:
     report["total"] = report["isna"] + report["hidden"]
     report["total_pct"] = (report["total"] / len(df) * 100).round(2)
     return report.sort_values("total", ascending=False, kind="stable")
+
+
+# Sellers write without Azerbaijani letters too, so both spellings are matched.
+CREDIT_TEXT = r"ilkin|haz[ıi]r\s*kredit"
+PLATE_TEXT = r"n[öo]mr[əe]si\s*sat[ıi]l"
+DAMAGE_TEXT = r"q[əe]za|yan[ıi]b|zap[cç]ast|hiss[əe]\s*hiss[əe]"
+
+
+def mentions(df: pd.DataFrame, pattern: str) -> pd.Series:
+    """Return True where the description matches the pattern."""
+    # "İ".lower() leaves a combining dot behind, so it is replaced first.
+    text = df["Description"].fillna("").str.replace("İ", "i").str.lower()
+    return text.str.contains(pattern, regex=True)
+
+
+def suspicious_prices(df: pd.DataFrame, factor: float = 3.0) -> pd.DataFrame:
+    """Return listings priced more than factor times away from similar cars.
+
+    likely_reason is a hint for a manual review, not a verified label.
+    """
+    ratio = price_vs_similar(df, df["price_azn"])
+    found = df[(ratio < 1 / factor) | (ratio > factor)].copy()
+    found["ratio"] = ratio
+    low = found["ratio"] < 1
+
+    reason = pd.Series("unexplained", index=found.index)
+    reason[low & (found["Condition"].str.startswith("Vuruğu var", na=False) | mentions(found, DAMAGE_TEXT))] = "damaged or for parts"
+    reason[low & mentions(found, CREDIT_TEXT)] = "down payment"
+    reason[low & mentions(found, PLATE_TEXT)] = "number plate only"
+    reason[found["ratio"].between(8, 12)] = "extra zero"
+    found["likely_reason"] = reason
+    return found.sort_values("ratio")

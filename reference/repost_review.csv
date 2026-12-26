@@ -1,0 +1,62 @@
+car_id,Band,Model,Year,verdict,reason
+476,Bentley,Continental GT,2018,unsure,only features or seller wording match
+905,BMW,X5,2020,unsure,only features or seller wording match
+976,BMW,X7,2022,same,same car-specific details
+1223,BMW,528,2012,same,same car-specific details
+1395,BMW,530e,2018,same,same car-specific details
+1629,BMW,530,2018,unsure,only features or seller wording match
+1750,BMW,X5,2020,different,different interior colour
+2087,BMW,520,2019,unsure,only features or seller wording match
+2273,BMW,650,2013,same,same car-specific details
+2593,BMW,525,2006,same,same car-specific details
+3010,BMW,X5,2022,same,same car-specific details
+3782,Cadillac,Escalade,2009,unsure,only features or seller wording match
+4583,Chevrolet,Cruze,2014,different,different mileage
+4604,Chevrolet,Cruze,2012,same,same car-specific details
+6172,Dacia,Logan,2007,same,same car-specific details
+7291,Ford,Fusion,2015,same,same car-specific details
+7334,Ford,Fusion,2014,same,same car-specific details
+7856,Ford,Transit,2008,unsure,only features or seller wording match
+10691,Hyundai,Grandeur,2014,same,same car-specific details
+10722,Hyundai,Elantra,2013,same,same car-specific details
+11080,Hyundai,Elantra,2014,same,same car-specific details
+11082,Hyundai,Santa Fe,2017,same,same car-specific details
+11378,Hyundai,Accent,2021,unsure,only features or seller wording match
+11686,Hyundai,Santa Fe,2014,unsure,only features or seller wording match
+13187,Hyundai,Tucson,2011,unsure,only features or seller wording match
+13430,Hyundai,Santa Fe,2015,unsure,only features or seller wording match
+16619,Jeep,Commander,2006,same,same car-specific details
+17097,Khazar,SD,2021,same,same car-specific details
+17291,Kia,Sorento,2017,same,same car-specific details
+17311,Kia,Sorento,2019,unsure,only features or seller wording match
+17771,Kia,Sorento,2019,different,different mileage
+17847,Kia,Sorento,2015,unsure,only features or seller wording match
+17923,Kia,Morning,2016,same,same car-specific details
+18214,Kia,Rio,2005,same,same car-specific details
+18289,Kia,Sportage,2014,same,same car-specific details
+18891,Kia,Sorento,2015,same,same car-specific details
+20455,Kia,Carnival,2016,different,different seat layout
+20523,Kia,Ceed,2007,same,same car-specific details
+22234,LADA (VAZ),2106,1998,unsure,only features or seller wording match
+22973,LADA (VAZ),2106,1997,same,same car-specific details
+24062,LADA (VAZ),2107,2008,same,same car-specific details
+25309,LADA (VAZ),2115,2009,same,same car-specific details
+30066,Mazda,3,2014,same,same car-specific details
+30746,Mercedes,Vito 115,2008,same,same car-specific details
+30906,Mercedes,E 300 e,2021,unsure,only features or seller wording match
+31083,Mercedes,GLC 250 Coupe,2018,unsure,only features or seller wording match
+31408,Mercedes,Atego 818,2010,same,same car-specific details
+31809,Mercedes,E 220,2014,unsure,only features or seller wording match
+32681,Mercedes,GLE 350 Coupe,2022,same,same car-specific details
+32690,Mercedes,E 220,2021,unsure,only features or seller wording match
+36320,Mercedes,C 280,1998,same,same car-specific details
+38752,Mitsubishi,L200,2019,different,"same day, only one is repainted"
+39482,Nissan,Wingroad,2015,unsure,only features or seller wording match
+40880,Opel,Astra,1995,same,same car-specific details
+42266,Opel,Astra,2006,same,same car-specific details
+45352,Toyota,RAV4,2023,same,same car-specific details
+45845,Toyota,Camry,2019,same,same car-specific details
+46293,Toyota,Prado,2013,same,same car-specific details
+47572,Toyota,Prius,2008,same,same car-specific details
+49118,Toyota,Prius,2007,same,same car-specific details
+50447,Volkswagen,Passat,2008,same,same car-specific details

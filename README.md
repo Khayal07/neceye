@@ -15,4 +15,5 @@ The data is not stored in this repository.
 
 - Prices are asking prices, not final sale prices.
 - The data is from 2024 and does not reflect current prices.
-- The dataset has no mileage column.
+- The dataset has no mileage column, and a correct mileage could be read from the
+  text of only about 1.5% of listings.

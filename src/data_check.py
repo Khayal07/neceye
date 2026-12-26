@@ -37,13 +37,22 @@ def hidden_missing(df: pd.DataFrame) -> pd.DataFrame:
     return mask
 
 
-def price_vs_similar(df: pd.DataFrame, price: pd.Series, min_size: int = 10) -> pd.Series:
+def price_vs_similar(
+    df: pd.DataFrame, price: pd.Series, min_size: int = 10, years: int = 0
+) -> pd.Series:
     """Return price divided by the median price of the same brand, model and year.
 
-    The result is NaN where the group has fewer than min_size prices.
+    With years=2 the group also holds cars up to two years older or newer. The
+    result is NaN where the group has fewer than min_size prices.
     """
-    group = price.groupby([df["Band"], df["Model"], df["Year"]])
-    return (price / group.transform("median")).where(group.transform("count") >= min_size)
+    car = ["Band", "Model", "Year"]
+    cars = df[car].assign(price=price)
+    # Each price is counted for every year it is close enough to.
+    window = pd.concat(
+        [cars.assign(Year=cars["Year"] + shift) for shift in range(-years, years + 1)]
+    )
+    similar = cars[car].join(window.groupby(car)["price"].agg(["median", "count"]), on=car)
+    return (price / similar["median"]).where(similar["count"] >= min_size)
 
 
 def missing_report(df: pd.DataFrame) -> pd.DataFrame:

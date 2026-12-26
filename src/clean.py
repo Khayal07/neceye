@@ -6,8 +6,17 @@ median, has to be learned on the training split only.
 import pandas as pd
 
 from data_check import hidden_missing
+from duplicates import group_listings
 
 UNKNOWN = "unknown"
+
+OUT_OF_SCOPE_BODIES = (
+    "Yük maşını", "Dartqı", "Avtobus", "Motosiklet", "Moped", "Kvadrosikl", "Karvan", "Qolfkar",
+)
+# Trucks and motorcycles whose body type was entered as a car or a van.
+OUT_OF_SCOPE_MODELS = (
+    ("KamAz", "53212"), ("Mercedes", "Atego 818"), ("Muravey", "Muravey- 2 01"), ("Tufan", "S 150"),
+)
 
 
 def fill_missing(df: pd.DataFrame) -> pd.DataFrame:
@@ -76,3 +85,58 @@ def exclude_listings(df: pd.DataFrame, excluded: pd.DataFrame) -> pd.DataFrame:
         raise ValueError(f"Rows do not match the exclusion list: {wrong.tolist()}")
 
     return df.drop(index=rows)
+
+
+def in_scope_body(df: pd.DataFrame) -> pd.Series:
+    """Return True for passenger cars, vans, minibuses and pickups."""
+    models = pd.MultiIndex.from_frame(df[["Band", "Model"]]).isin(OUT_OF_SCOPE_MODELS)
+    return ~df["Ban type"].isin(OUT_OF_SCOPE_BODIES) & ~models
+
+
+def impossible_values(df: pd.DataFrame) -> pd.DataFrame:
+    """Return a boolean frame: True where a technical value cannot be real.
+
+    Hybrids have no upper limit per litre, because their power includes the
+    electric motor. Electric cars have no limits at all.
+    """
+    volume, power = df["Engine volume"], df["Horsepower"]
+    electric = df["Fuel type"].eq("Elektro")
+    hybrid = df["Fuel type"].isin(["Hibrid", "Plug-in Hibrid"])
+
+    # A 1971 microcar has 300 cm3 and 12 hp, so a small engine alone is possible.
+    bad_volume = volume.between(1, 399) & power.ge(50)
+
+    per_litre = (power / volume * 1000).where(volume.gt(0) & ~bad_volume)
+    too_weak = per_litre.lt(15)
+    too_strong = (per_litre.gt(300) & ~hybrid) | power.gt(1000)
+    bad_power = (too_weak | too_strong) & ~electric
+
+    return pd.DataFrame({"Engine volume": bad_volume, "Horsepower": bad_power})
+
+
+def clear_impossible_values(df: pd.DataFrame) -> pd.DataFrame:
+    """Return a copy with impossible technical values set to NaN. No row is dropped.
+
+    An electric car has no engine, so its impossible engine volume becomes 0.
+    """
+    bad = impossible_values(df)
+    out = df.copy()
+    for col in bad:
+        out[col] = df[col].astype("float64").mask(bad[col])
+    out.loc[bad["Engine volume"] & df["Fuel type"].eq("Elektro"), "Engine volume"] = 0
+    return out
+
+
+def clean_listings(raw: pd.DataFrame, rates: pd.DataFrame, excluded: pd.DataFrame) -> pd.DataFrame:
+    """Return the clean used car listings from the raw file.
+
+    raw keeps its original row numbers as the index, because excluded and car_id
+    refer to them. Listings are grouped before the scope rules, so that dealer
+    templates are recognised with all the texts.
+    """
+    df = add_price_azn(raw, rates)
+    df = exclude_listings(df, excluded)
+    df = group_listings(df)
+    df = df[in_scope_body(df) & df["Is new"].eq("No")]
+    df = clear_impossible_values(df)
+    return fill_missing(df)

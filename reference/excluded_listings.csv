@@ -22,6 +22,7 @@ row,Band,Model,Year,Price,reason,step
 15551,Hyundai,Sonata,2011,179000,extra zero,1.2
 20932,Kia,Cerato,2011,10500,cash price differs,1.4
 21139,Kia,K5,2016,23500,down payment,1.2
+21143,Kia,Sorento,2015,57254,credit total,1.4
 21466,Kia,Sorento,2010,18000,down payment,1.2
 22918,LADA (VAZ),2107,2009,1300,number plate only,1.2
 23063,LADA (VAZ),2115,2004,2000,number plate only,1.2
@@ -31,7 +32,9 @@ row,Band,Model,Year,Price,reason,step
 34934,Mercedes,208 D,1988,115000,extra zero,1.4
 39711,Nissan,X-Trail,2008,9500,down payment,1.2
 40183,Nissan,X-Trail,2016,19000,down payment,1.2
+43100,Opel,Astra,1996,7500,credit total,1.4
 43384,Peugeot,Pars,2013,3000,sold for parts,1.2
+43890,Renault,Megane,2006,15000,credit total,1.4
 44196,Saipa,Saina,2018,3000,down payment,1.2
 46114,Toyota,Prius,2008,3800,down payment,1.2
 48887,Toyota,Prius C,2013,10000,cash price differs,1.4

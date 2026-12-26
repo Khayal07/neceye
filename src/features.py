@@ -33,3 +33,25 @@ def supply_columns(supply: pd.Series) -> pd.DataFrame:
     )
     columns["supply_count"] = columns.sum(axis=1)
     return columns
+
+
+CATEGORIES = (
+    "Fuel type",
+    "Box",
+    "Gear",
+    "Ban type",
+    "Condition",
+    "Owners count",
+    "Seats count",
+    "Color",
+)
+
+
+def model_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Return the columns every model learns from.
+
+    Nothing is learned from the data here, so an unknown brand or model passes through
+    and each model decides how to handle it. Prices and texts are never included.
+    """
+    cars = df[["Band", "Model", "Year", "Engine volume", "Horsepower", *CATEGORIES]]
+    return cars.join(supply_columns(df["Supply"]))

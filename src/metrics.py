@@ -38,3 +38,18 @@ def evaluate_by(actual: pd.Series, predicted, groups: pd.Series) -> pd.DataFrame
     labels = groups.reset_index(drop=True)
     parts = {name: evaluate(part["y"], part["guess"]) for name, part in table.groupby(labels, observed=True)}
     return pd.DataFrame(parts).T.astype({"listings": int})
+
+
+def mae_difference(actual: pd.Series, first, second, samples: int = 2000, seed: int = 42) -> tuple[float, float, float]:
+    """Return the MAE of first minus the MAE of second, with a 95% interval, in AZN.
+
+    Both are measured on the same cars. The interval comes from drawing the cars again
+    with replacement. If it contains 0, the two models cannot be told apart.
+    """
+    evaluate(actual, first), evaluate(actual, second)  # the same checks as for a single result
+    y = np.asarray(actual, dtype="float64")
+    gap = np.abs(y - np.asarray(first)) - np.abs(y - np.asarray(second))
+    random = np.random.RandomState(seed)
+    means = [gap[random.randint(0, len(gap), len(gap))].mean() for _ in range(samples)]
+    low, high = np.percentile(means, [2.5, 97.5])
+    return gap.mean(), low, high
